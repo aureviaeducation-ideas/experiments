@@ -1,0 +1,49 @@
+name: Weekly Aurevia Scholarship Sync (PR Approval)
+
+on:
+  schedule:
+    # Runs every Sunday at 03:00 UTC (08:30 AM IST)
+    - cron: '0 3 * * 0'
+  workflow_dispatch: # Allows 1-click manual test anytime
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  propose-scholarship-updates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Google GenAI SDK
+        run: pip install google-genai
+
+      - name: Run Verified Scholarship Sync
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python .github/scripts/update_scholarships.py
+
+      - name: Open Pull Request for Approval
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: propose verified scholarship updates"
+          branch: bot/weekly-scholarship-sync
+          delete-branch: true
+          title: "Review & Publish: Weekly Scholarship Updates"
+          body: |
+            ### Weekly Aurevia InternZone Update Proposal
+            All additions in this PR passed three automated tollgates:
+            1. Official host page opened & verified (`url_context` + `google_search`)
+            2. Direct HTTPS host domain check (aggregators & search links blocked)
+            3. Live HTTP reachability check (`200 OK`)
+
+            - **To Publish Live:** Inspect **Files changed**, then click **Merge pull request** below.
+            - **To Skip:** Click **Close pull request** (nothing changes on your website).
