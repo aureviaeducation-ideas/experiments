@@ -1,5 +1,33 @@
 [
   {
+    "id": "ffe-scholarship-2026",
+    "title": "Foundation For Excellence Scholarship",
+    "org": "Foundation For Excellence (FFE)",
+    "region": "india",
+    "regionLabel": "Study in India",
+    "grade": "ug",
+    "gradeLabel": "Undergraduate (UG)",
+    "status": "open",
+    "cycleLabel": "Open Now • Closes 31 Dec 2026 (IST)",
+    "desc": "Provides financial assistance along with skills training and mentorship for first-year Indian students in B.E./B.Tech, Integrated M.Tech, MBBS, or 5-Year Integrated LLB admitted via entrance exam merit ranks with family income under ₹4,00,000.",
+    "url": "https://ffe.org/scholarships/",
+    "cta": "Apply on FFE Portal →"
+  },
+  {
+    "id": "turkiye-burslari-2027",
+    "title": "Türkiye Scholarships (Türkiye Bursları)",
+    "org": "Presidency for Turks Abroad and Related Communities (YTB), Republic of Türkiye",
+    "region": "abroad",
+    "regionLabel": "Study Abroad",
+    "grade": "ug",
+    "gradeLabel": "Undergraduate (UG)",
+    "status": "upcoming",
+    "cycleLabel": "Upcoming • Opens 10 Jan 2027",
+    "desc": "Provides university placement, tuition coverage, monthly stipend, accommodation, health insurance, one-year language course, and flight tickets for international candidates including Indian Class 12 graduates.",
+    "url": "https://www.turkiyeburslari.gov.tr/",
+    "cta": "View Türkiye Scholarships Portal →"
+  },
+  {
     "id": "dst-inspire-2026",
     "title": "DST INSPIRE Scholarship (SHE)",
     "org": "Department of Science & Technology, Govt. of India",
