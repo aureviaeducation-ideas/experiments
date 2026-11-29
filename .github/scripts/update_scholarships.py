@@ -112,10 +112,10 @@ Return ONLY valid JSON in this exact structure:
 """
 
     response = client.models.generate_content(
-        model="gemini-3.8-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt,
         config=types.GenerateContentConfig(
-            tools=[{"google_search": {}}, {"url_context": {}}],
+            tools=[{"google_search": {}}],
             temperature=0.1,
         ),
     )
