@@ -43,15 +43,14 @@ def verify_official_url(url: str) -> bool:
             headers={"User-Agent": "Mozilla/5.0 (compatible; AureviaLinkVerifier/1.0)"},
             method="GET",
         )
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=12) as resp:
             return 200 <= resp.status < 400
     except Exception:
         return False
 
 def contains_forbidden_claims(text: str) -> bool:
     """Tollgate: Prevents unverified hype words unless strictly warranted."""
-    lowered = text.lower()
-    return "guaranteed" in lowered
+    return "guaranteed" in text.lower()
 
 def main():
     api_key = os.environ.get("GEMINI_API_KEY")
@@ -64,26 +63,27 @@ def main():
 
     prompt = f"""
 Today's date in India (IST) is {TODAY_STR}.
-You are updating the scholarship database for Aurevia InternZone (serving Indian Class 11–12 and Undergraduate students).
+You are updating the scholarship database for Aurevia InternZone (serving Indian students across School Class 11–12, Undergraduate, Master's, and Doctoral/PhD levels).
 
 CURRENT DATABASE (scholarships.json):
 {json.dumps(existing, ensure_ascii=False)}
 
 === PART A: VERIFY & ARCHIVE EXPIRED ENTRIES ===
 Check every existing entry in CURRENT DATABASE currently marked "status": "open" or "upcoming".
-Open its official page to check whether the application deadline for the current cycle has passed as of {TODAY_STR}.
+Verify via Google Search whether the application deadline for the current cycle has passed as of {TODAY_STR}.
 - If the deadline has passed, keep the entry intact, change "status" to "archived", and set "cycleLabel" to "Closed (Prev. Cycle: <Mon YYYY>)".
 - Never delete any existing entry.
 
-=== PART B: DISCOVER NEW VERIFIED SCHOLARSHIPS (MAX 4 NEW ITEMS) ===
+=== PART B: DISCOVER NEW VERIFIED SCHOLARSHIPS (UP TO 6 NEW ITEMS) ===
 Search the web for scholarships, fellowships, or funded study awards worldwide (Study in India or Study Abroad) that:
-1. Accept Indian nationals at the School (Class 11–12) or Undergraduate (UG) level.
+1. Accept Indian nationals across ANY level: School (Class 11–12), Undergraduate (UG), Master's (PG), or Doctoral (PhD).
 2. Have active application windows or deadlines within the next 4 months (not yet passed as of {TODAY_STR}).
 3. Are NOT already present in CURRENT DATABASE.
+4. Include partially funded, tuition-waiver, stipend-only, and full-funding programs—labelled strictly per the official page.
 
 STRICT VERIFICATION RULES (MUST FOLLOW):
 - Use ONLY the host's own official page for facts. Links must be direct official URLs, never Google search links or third-party scholarship aggregators.
-- Mark "verified": true ONLY if you actually opened and read the host's official page in this run; otherwise mark "verified": false.
+- Mark "verified": true ONLY if you verified the host's official page in this run; otherwise mark "verified": false.
 - Skip programs restricted to non-Indian nationalities, programs whose first-step/nomination deadline has already passed, and programs closed for the current cycle.
 - Do NOT use "fully funded", "free", or "guaranteed" in the description unless the official page explicitly uses those exact words.
 - Convert every deadline accurately to IST.
@@ -99,11 +99,11 @@ Return ONLY valid JSON in this exact structure:
       "org": "Host / Funding Organization",
       "region": "india" or "abroad",
       "regionLabel": "Study in India" or "Study Abroad",
-      "grade": "school" or "ug" or "all",
-      "gradeLabel": "Class 11–12" or "Undergraduate (UG)" or "Class 11–12 & UG",
-      "status": "open" or "upcoming",
+      "grade": "school" or "ug" or "pg" or "phd" or "all",
+      "gradeLabel": "Class 11–12" or "Undergraduate (UG)" or "Master's (PG)" or "Doctoral (PhD)" or "Multi-Level",
       "cycleLabel": "Open Now • Closes DD Mon YYYY (IST)" or "Upcoming • Opens Mon YYYY",
-      "desc": "1–2 sentence factual summary stating exact funding as stated on official page, Indian eligibility, and key condition.",
+      "status": "open" or "upcoming",
+      "desc": "1–2 sentence factual summary stating exact funding as stated on official page, academic field, Indian eligibility, and key condition.",
       "url": "https://direct-official-url",
       "cta": "View Official Portal →"
     }}
@@ -144,7 +144,6 @@ Return ONLY valid JSON in this exact structure:
     for cand in new_candidates:
         if not isinstance(cand, dict):
             continue
-        # Tollgate 2: Must be explicitly marked verified by the model
         if cand.get("verified") is not True:
             print(f"Rejected unverified candidate: {cand.get('title')}")
             continue
@@ -162,7 +161,6 @@ Return ONLY valid JSON in this exact structure:
             print(f"Rejected forbidden phrasing in: {cand.get('title')}")
             continue
 
-        # Tollgate 3: Live HTTP & domain verification on the official URL
         if not verify_official_url(cand["url"]):
             print(f"Rejected unreachable or non-official URL: {cand.get('url')}")
             continue
