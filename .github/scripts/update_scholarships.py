@@ -53,9 +53,6 @@ def verify_official_url(url: str) -> bool:
         return e.code == 403
     except Exception:
         return False
-
-def contains_forbidden_claims(text: str) -> bool:
-
 def contains_forbidden_claims(text: str) -> bool:
     """Tollgate: Prevents unverified hype words unless strictly warranted."""
     return "guaranteed" in text.lower()
