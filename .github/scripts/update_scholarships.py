@@ -79,10 +79,12 @@ Verify via Google Search whether the application deadline for the current cycle 
 - If the deadline has passed, keep the entry intact, change "status" to "archived", and set "cycleLabel" to "Closed (Prev. Cycle: <Mon YYYY>)".
 - Never delete any existing entry.
 
-=== PART B: DISCOVER NEW VERIFIED SCHOLARSHIPS (UP TO 6 NEW ITEMS) ===
-Search the web for scholarships, fellowships, or funded study awards worldwide (Study in India or Study Abroad) that:
-1. Accept Indian nationals across ANY level: School (Class 11–12), Undergraduate (UG), Master's (PG), or Doctoral (PhD).
-2. Have active application windows or deadlines within the next 4 months (not yet passed as of {TODAY_STR}).
+=== PART B: DISCOVER NEW VERIFIED SCHOLARSHIPS (UP TO 8 NEW ITEMS) ===
+Perform a broad, open-ended Google Search across ALL available funding sources worldwide and in India—including individual universities, national government ministries, bilateral embassies/cultural agencies, research councils, and recognized non-profit foundations. Do NOT limit yourself to only a few famous flagship scholarships; include lesser-known university-specific, departmental, and national merit or research awards.
+
+Find scholarships, fellowships, or funded study awards that:
+1. Accept Indian nationals across ALL levels: School ("school"), Undergraduate ("ug"), Master's ("pg"), or Doctoral ("phd")—actively seeking a strong mix of Master's ("pg") and Doctoral ("phd") opportunities alongside School and UG.
+2. Have active application windows, rolling cycles, or upcoming intakes within the next 6 months (not yet passed as of {TODAY_STR}).
 3. Are NOT already present in CURRENT DATABASE.
 4. Include partially funded, tuition-waiver, stipend-only, and full-funding programs—labelled strictly per the official page.
 
