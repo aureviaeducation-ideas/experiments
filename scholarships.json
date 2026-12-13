@@ -1,5 +1,19 @@
 [
   {
+    "id": "eiffel-excellence-scholarship-2027",
+    "title": "France Excellence Eiffel Scholarship Program",
+    "org": "French Ministry for Europe and Foreign Affairs",
+    "region": "abroad",
+    "regionLabel": "Study in France",
+    "grade": "pg phd",
+    "gradeLabel": "Master's & Doctoral (PG/PhD)",
+    "status": "open",
+    "cycleLabel": "Open Now • Closes Jan 6, 2027 (IST)",
+    "desc": "Provides a monthly allowance (€1,200 for Master's, €2,100 for PhD), international airfare, health insurance, and cultural activities for international students nominated by French higher education institutions.",
+    "url": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program",
+    "cta": "View Eiffel Scholarship Portal →"
+  },
+  {
     "id": "Erasmus-mundus-masters-2027",
     "title": "Erasmus Mundus Joint Masters Scholarships",
     "org": "European Education and Culture Executive Agency (EACEA), European Union",
@@ -8,7 +22,7 @@
     "grade": "pg",
     "gradeLabel": "Master's (PG)",
     "status": "open",
-    "cycleLabel": "Open Now • Closes Feb 15, 2027 (IST)",
+    "cycleLabel": "Open Now • Closes Feb 16, 2027 (IST)",
     "desc": "Provides participation cost coverage, travel allowance, establishment fee, and monthly living allowance for international Master's students across joint degree consortia in Europe.",
     "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
     "cta": "View Erasmus Mundus Catalog →"
