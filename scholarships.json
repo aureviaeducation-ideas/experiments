@@ -8,7 +8,7 @@
     "grade": "pg",
     "gradeLabel": "Master's (PG)",
     "status": "archived",
-    "cycleLabel": "Closed Dec 8, 2026 (IST) • Next Cycle TBD",
+    "cycleLabel": "Closed Dec 10, 2026 (IST) • Next Cycle TBD",
     "desc": "Jointly supported by the UK FCDO and participating UK universities, this scholarship provides tuition, maintenance stipend, and airfare for Master's study in development-related fields.",
     "url": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships/",
     "cta": "View CSC Shared Portal →"
@@ -63,8 +63,8 @@
     "regionLabel": "Study in Singapore",
     "grade": "phd",
     "gradeLabel": "Doctoral (PhD)",
-    "status": "open",
-    "cycleLabel": "Open Now • Closes Jun 2027 (IST)",
+    "status": "archived",
+    "cycleLabel": "Closed (Prev. Cycle: Dec 2026)",
     "desc": "Provides monthly stipend support, full tuition fee waiver, settling-in allowance, and airfare grants for international students pursuing a PhD in science and engineering at top Singaporean universities.",
     "url": "https://www.a-star.edu.sg/scholarships/for-graduate-studies/singapore-international-graduate-award-singa",
     "cta": "View SINGA Portal →"
@@ -91,8 +91,8 @@
     "regionLabel": "Study in Germany",
     "grade": "ug",
     "gradeLabel": "Undergraduate (UG)",
-    "status": "open",
-    "cycleLabel": "Open Now • Closes Jan 31, 2027 (IST)",
+    "status": "archived",
+    "cycleLabel": "Closed (Prev. Cycle: Nov 2026)",
     "desc": "Offers summer research internships in Germany for undergraduate students from across the globe, providing monthly stipends and insurance allowances to work with top research groups.",
     "url": "https://www.daad.de/rise/en/rise-worldwide/",
     "cta": "View DAAD RISE Portal →"
