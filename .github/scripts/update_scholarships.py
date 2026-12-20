@@ -57,6 +57,37 @@ def contains_forbidden_claims(text: str) -> bool:
     """Tollgate: Prevents unverified hype words unless strictly warranted."""
     return "guaranteed" in text.lower()
 
+def auto_archive_expired(items):
+    """Deterministic tollgate: archives any 'open' item whose 'Closes <Date>' in cycleLabel has passed."""
+    today = TODAY_IST.date()
+    date_patterns = [
+        (r"Closes\s+(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})", ("%d %b %Y", "%d %B %Y")),
+        (r"Closes\s+([A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4})", ("%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%B %d %Y")),
+    ]
+
+    for item in items:
+        if item.get("status") != "open":
+            continue
+        label = item.get("cycleLabel", "")
+        for pattern, fmts in date_patterns:
+            m = re.search(pattern, label, re.IGNORECASE)
+            if not m:
+                continue
+            raw_date = m.group(1).strip()
+            parsed = None
+            for fmt in fmts:
+                try:
+                    parsed = datetime.strptime(raw_date, fmt).date()
+                    break
+                except ValueError:
+                    continue
+            if parsed and parsed < today:
+                item["status"] = "archived"
+                item["cycleLabel"] = f"Closed (Prev. Cycle: {parsed.strftime('%b %Y')})"
+                print(f"Auto-archived expired entry: {item.get('title')} (closed {parsed})")
+            break
+    return items
+
 def main():
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -175,7 +206,7 @@ Return ONLY valid JSON in this exact structure:
         seen_ids.add(cand["id"])
         approved_new.append(cand)
 
-    final_data = approved_new + updated_existing
+    final_data = auto_archive_expired(approved_new + updated_existing)
     save_data(final_data)
     print(f"Sync complete on {TODAY_STR}: {len(approved_new)} verified additions, {len(final_data)} total records.")
 
